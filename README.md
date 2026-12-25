@@ -50,14 +50,6 @@ npm install
 npm run dev
 ```
 
-You'll see a line like:
-```
-➜  Local:   http://localhost:5173/
-```
-
-### 3. Open the site
-
-Go to **http://localhost:5173** in your browser. That's it — browse products, create an account, add items to your cart, and check out.
 
 ---
 
@@ -69,25 +61,5 @@ Go to **http://localhost:5173** in your browser. That's it — browse products, 
 | `backend/` | Node.js + Express | API that serves products, handles signup/login, and creates orders |
 | `backend/data/db/` | JSON files (auto-created) | Stores users and orders — created the first time you sign up |
 
-## Features
 
-- **Indian Rupee pricing** — prices include taxes, free shipping over ₹999 (otherwise ₹79). Rules live in `frontend/src/currency.js` and `backend/data/pricing.js`; product prices in `backend/data/products.js`
-- **My Orders** — signed-in users can see their past orders
 
-- **Product catalog** — 16 real, recognizable products (Apple, Sony, Nike, Samsung, Dell, etc.) served from the backend, with search/filter/sort handled server-side
-- **User authentication** — real signup/login against the Node API, passwords hashed with bcrypt, sessions handled with JWT tokens
-- **Shopping cart** — slide-in cart drawer, persists in the browser
-- **Checkout & payment** — shipping form + card form; the backend validates the order, recalculates the total from its own price list (never trusts the browser's numbers), and returns a confirmed order
-- **Protected checkout** — you must be logged in to check out
-
-## Important notes
-
-- **Payments are simulated.** The backend accepts card details, validates their format, and "confirms" the order — but no real bank or card network is contacted. To accept real payments, add a call to a provider like Stripe from `backend/routes/orders.js` (see the comment in that file) using Stripe Elements on the frontend instead of the raw card inputs, since PCI compliance requires that raw card numbers never touch your own server.
-- **The "database" is JSON files** in `backend/data/db/`, created automatically the first time someone signs up. This is fine for learning/demo purposes. For production, swap it for a real database (PostgreSQL, MongoDB, etc.).
-- **Product photos** are generic stock placeholders (picsum.photos), not real product photography — swap them out before using this publicly.
-
-## Troubleshooting
-
-- **"Couldn't load products" on the site** → the backend isn't running. Go back to Step 1.
-- **Port already in use** → something else is using port 5000 or 5173. Stop that process, or change `PORT` in `backend/.env`.
-- **Signed up but it says "already exists"** → someone (maybe you, in an earlier test) already signed up with that email. Try logging in instead, or use a different email.
