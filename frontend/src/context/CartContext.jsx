@@ -1,20 +1,18 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const CartContext = createContext(null);
-const CART_KEY = 'nexus_cart';
+const CART_KEY = 'nexus_cart_inr';
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState([]);
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
+  // Read the saved bag before the first render, so it is never overwritten with an empty one.
+  const [items, setItems] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(CART_KEY));
-      if (saved) setItems(saved);
+      return JSON.parse(localStorage.getItem(CART_KEY)) || [];
     } catch {
-      /* ignore */
+      return [];
     }
-  }, []);
+  });
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(items));

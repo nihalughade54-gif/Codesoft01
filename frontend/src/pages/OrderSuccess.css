@@ -1,5 +1,5 @@
 .order-success {
-  min-height: calc(100vh - 72px);
+  min-height: calc(100vh - 104px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7,8 +7,9 @@
   gap: 14px;
   text-align: center;
   padding: 40px 20px;
+  background: var(--bg-page);
 }
 
 .order-success h2 { font-size: 28px; }
 .order-success p { color: var(--text-muted); max-width: 380px; }
-.order-total { font-size: 18px; font-weight: 700; color: var(--text) !important; font-family: var(--font-display); }
+.order-total { font-size: 18px; font-weight: 800; color: var(--accent) !important; font-family: var(--font-display); }

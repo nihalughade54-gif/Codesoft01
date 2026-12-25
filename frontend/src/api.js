@@ -16,6 +16,12 @@ async function request(path, options = {}) {
   });
 
   const data = await res.json().catch(() => ({}));
+  // An expired session signs the user out instead of failing on every request.
+  if (res.status === 401 && token && !path.startsWith('/auth/')) {
+    clearToken();
+    localStorage.removeItem('nexus_session');
+    window.location.assign('/login');
+  }
   if (!res.ok) {
     throw new Error(data.error || 'Something went wrong. Please try again.');
   }

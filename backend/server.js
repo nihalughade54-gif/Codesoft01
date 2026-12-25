@@ -24,5 +24,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`NEXUS API running at http://localhost:${PORT}`);
+  console.log(`SHOPNEST API running at http://localhost:${PORT}`);
 });

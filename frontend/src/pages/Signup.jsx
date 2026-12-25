@@ -9,14 +9,14 @@ export default function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setError('');
     if (form.password.length < 6) {
       setError('Password must be at least 6 characters.');
       return;
     }
-    const result = signup(form);
+    const result = await signup(form);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -28,7 +28,7 @@ export default function Signup() {
     <div className="auth-page">
       <form className="auth-card card" onSubmit={handleSubmit}>
         <h2>Create your account</h2>
-        <p className="auth-sub">Join NEXUS for faster checkout and order tracking.</p>
+        <p className="auth-sub">Join SHOPNEST for faster checkout and order tracking.</p>
 
         {error && <div className="auth-error">{error}</div>}
 

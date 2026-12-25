@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { randomUUID } from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { readTable, writeTable } from '../data/db.js';
@@ -31,7 +32,7 @@ router.post('/signup', async (req, res) => {
 
   const passwordHash = await bcrypt.hash(password, 10);
   const newUser = {
-    id: crypto.randomUUID(),
+    id: randomUUID(),
     name,
     email,
     passwordHash,

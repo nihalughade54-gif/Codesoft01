@@ -1,6 +1,7 @@
 import { X, Minus, Plus, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
+import { formatPrice } from '../currency.js';
 import './CartDrawer.css';
 
 export default function CartDrawer() {
@@ -33,10 +34,10 @@ export default function CartDrawer() {
             <div className="drawer-items">
               {items.map((item) => (
                 <div className="drawer-item" key={item.id}>
-                  <img src={`https://picsum.photos/seed/${item.seed}/120/120`} alt={item.name} />
+                  <img src={item.image || `/products/${item.seed}.png`} alt={item.name} />
                   <div className="drawer-item-info">
                     <p className="drawer-item-name">{item.name}</p>
-                    <p className="drawer-item-price">${item.price.toFixed(2)}</p>
+                    <p className="drawer-item-price">{formatPrice(item.price)}</p>
                     <div className="qty-control">
                       <button onClick={() => updateQty(item.id, item.qty - 1)} aria-label="Decrease quantity">
                         <Minus size={13} />
@@ -61,9 +62,9 @@ export default function CartDrawer() {
             <div className="drawer-footer">
               <div className="drawer-subtotal">
                 <span>Subtotal</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>{formatPrice(subtotal)}</span>
               </div>
-              <p className="drawer-note">Shipping and taxes calculated at checkout.</p>
+              <p className="drawer-note">Prices include taxes. Shipping calculated at checkout.</p>
               <button
                 className="btn btn-primary btn-full"
                 onClick={() => {

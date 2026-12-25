@@ -1,4 +1,4 @@
-# NEXUS — Full-Stack E-Commerce Store
+# SHOPNEST — Full-Stack E-Commerce Store
 
 A complete e-commerce site built with **React** (frontend), **Node.js + Express** (backend API), and plain **HTML/CSS** (no CSS framework — a hand-built design system).
 
@@ -70,6 +70,9 @@ Go to **http://localhost:5173** in your browser. That's it — browse products, 
 | `backend/data/db/` | JSON files (auto-created) | Stores users and orders — created the first time you sign up |
 
 ## Features
+
+- **Indian Rupee pricing** — prices include taxes, free shipping over ₹999 (otherwise ₹79). Rules live in `frontend/src/currency.js` and `backend/data/pricing.js`; product prices in `backend/data/products.js`
+- **My Orders** — signed-in users can see their past orders
 
 - **Product catalog** — 16 real, recognizable products (Apple, Sony, Nike, Samsung, Dell, etc.) served from the backend, with search/filter/sort handled server-side
 - **User authentication** — real signup/login against the Node API, passwords hashed with bcrypt, sessions handled with JWT tokens

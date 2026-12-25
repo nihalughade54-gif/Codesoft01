@@ -1,7 +1,8 @@
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(17, 24, 39, 0.35);
+  backdrop-filter: blur(2px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -15,8 +16,9 @@
   right: 0;
   height: 100%;
   width: min(420px, 100vw);
-  background: var(--bg-card);
+  background: #ffffff;
   border-left: 1px solid var(--border);
+  box-shadow: -12px 0 40px rgba(17, 24, 39, 0.12);
   z-index: 201;
   display: flex;
   flex-direction: column;
@@ -32,7 +34,19 @@
   padding: 20px 24px;
   border-bottom: 1px solid var(--border);
 }
-.drawer-header h3 { font-size: 17px; }
+.drawer-header h3 { font-size: 17px; font-weight: 700; }
+
+.drawer-header .icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+.drawer-header .icon-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 
 .drawer-empty {
   flex: 1;
@@ -50,31 +64,38 @@
   padding: 16px 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .drawer-item {
   display: flex;
   gap: 12px;
   align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
+.drawer-item:last-child { border-bottom: none; padding-bottom: 0; }
 .drawer-item img {
-  width: 68px;
-  height: 68px;
+  width: 70px;
+  height: 70px;
   border-radius: 10px;
-  object-fit: cover;
-  background: var(--bg-elevated);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  padding: 5px;
+  background: #f5f6f8;
+  border: 1px solid var(--border);
 }
 
-.drawer-item-info { flex: 1; }
-.drawer-item-name { font-size: 13.5px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }
-.drawer-item-price { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.drawer-item-info { flex: 1; min-width: 0; }
+.drawer-item-name { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.35; margin-bottom: 4px; }
+.drawer-item-price { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
 
 .qty-control {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--bg-elevated);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 4px 10px;
 }
@@ -84,21 +105,24 @@
   color: var(--text);
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
-.qty-control span { font-size: 13px; font-weight: 600; min-width: 14px; text-align: center; }
+.qty-control button:hover { color: var(--accent); }
+.qty-control span { font-size: 13px; font-weight: 700; min-width: 16px; text-align: center; }
 
 .remove-btn {
   background: transparent;
   border: none;
   color: var(--text-muted);
-  padding: 4px;
+  padding: 6px;
+  border-radius: 8px;
 }
-.remove-btn:hover { color: var(--danger); }
+.remove-btn:hover { background: var(--danger-soft); color: var(--danger); }
 
 .drawer-footer {
   padding: 20px 24px 24px;
+  background: var(--bg-page);
   border-top: 1px solid var(--border);
 }
 
@@ -108,8 +132,10 @@
   font-family: var(--font-display);
   font-size: 17px;
   font-weight: 700;
+  color: var(--text);
   margin-bottom: 6px;
 }
+.drawer-subtotal span:last-child { color: var(--accent); }
 
 .drawer-note {
   font-size: 12px;

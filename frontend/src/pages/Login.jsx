@@ -10,10 +10,10 @@ export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setError('');
-    const result = login(form);
+    const result = await login(form);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -54,7 +54,7 @@ export default function Login() {
         <button className="btn btn-primary btn-full" type="submit">Sign in</button>
 
         <p className="auth-switch">
-          New to NEXUS? <Link to="/signup">Create an account</Link>
+          New to SHOPNEST? <Link to="/signup">Create an account</Link>
         </p>
       </form>
     </div>

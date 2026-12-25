@@ -9,16 +9,37 @@ import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import Checkout from './pages/Checkout.jsx';
 import OrderSuccess from './pages/OrderSuccess.jsx';
+import Orders from './pages/Orders.jsx';
+
+const CATEGORIES = ['All', 'Audio', 'Wearables', 'Laptops', 'Phones', 'Footwear', 'Home'];
 
 export default function App() {
   const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('All');
 
   return (
     <>
-      <Navbar search={search} onSearchChange={setSearch} />
+      <Navbar
+        search={search}
+        onSearchChange={setSearch}
+        categories={CATEGORIES}
+        category={category}
+        onCategoryChange={setCategory}
+      />
       <CartDrawer />
       <Routes>
-        <Route path="/" element={<Home search={search} />} />
+        <Route
+          path="/"
+          element={
+            <Home
+              search={search}
+              onSearchChange={setSearch}
+              categories={CATEGORIES}
+              category={category}
+              setCategory={setCategory}
+            />
+          }
+        />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
@@ -27,6 +48,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <Checkout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute>
+              <Orders />
             </ProtectedRoute>
           }
         />
